@@ -19,6 +19,21 @@ matches the current terminology. 17 files changed, no behavior change.
 The MCP facade tools silently accepted a top-level `op` argument and ignored it.
 They now reject it with a clear error, and tests cover every facade.
 
+## Open pull requests
+
+| Project | Language | Pull request | Issue | Status |
+|---|---|---|---|---|
+| [open-telemetry/opentelemetry-python-contrib](https://github.com/open-telemetry/opentelemetry-python-contrib) | Python | [#5482](https://github.com/open-telemetry/opentelemetry-python-contrib/pull/5482) Document request and response payload logging with `response_hook` | [#2556](https://github.com/open-telemetry/opentelemetry-python-contrib/issues/2556) | Open |
+| [open-telemetry/opentelemetry-python-contrib](https://github.com/open-telemetry/opentelemetry-python-contrib) | Python | [#5484](https://github.com/open-telemetry/opentelemetry-python-contrib/pull/5484) Include HTTP method in pyramid route span names | [#5464](https://github.com/open-telemetry/opentelemetry-python-contrib/issues/5464) | Open |
+
+### open-telemetry/opentelemetry-python-contrib #5482
+
+Documents in the httpx instrumentation how to read `request.stream` in `response_hook`, warns that `response.stream` is single-use, and gives a tested logging transport example.
+
+### open-telemetry/opentelemetry-python-contrib #5484
+
+Updates pyramid's span names to `{method} {http.route}`, with unknown methods mapped to `HTTP`, and adds a test for non-standard methods.
+
 ---
 
 Full list of my merged PRs:
