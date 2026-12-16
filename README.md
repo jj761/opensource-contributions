@@ -24,7 +24,7 @@ They now reject it with a clear error, and tests cover every facade.
 | Project | Language | Pull request | Issue | Status |
 |---|---|---|---|---|
 | [open-telemetry/opentelemetry-python-contrib](https://github.com/open-telemetry/opentelemetry-python-contrib) | Python | [#5482](https://github.com/open-telemetry/opentelemetry-python-contrib/pull/5482) Document request and response payload logging with `response_hook` | [#2556](https://github.com/open-telemetry/opentelemetry-python-contrib/issues/2556) | Open |
-| [open-telemetry/opentelemetry-python-contrib](https://github.com/open-telemetry/opentelemetry-python-contrib) | Python | [#5484](https://github.com/open-telemetry/opentelemetry-python-contrib/pull/5484) Include HTTP method in pyramid route span names | [#5464](https://github.com/open-telemetry/opentelemetry-python-contrib/issues/5464) | Open |
+| [open-telemetry/opentelemetry-python-contrib](https://github.com/open-telemetry/opentelemetry-python-contrib) | Python | [#5484](https://github.com/open-telemetry/opentelemetry-python-contrib/pull/5484) Include HTTP method in pyramid route span names | [#5464](https://github.com/open-telemetry/opentelemetry-python-contrib/issues/5464) | Approved, changelog added |
 
 ### open-telemetry/opentelemetry-python-contrib #5482
 
