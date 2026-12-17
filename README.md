@@ -1,38 +1,45 @@
 # Open Source Contributions
 
-Merged pull requests I have made to open source projects.
+Pull requests I have made to open source projects.
+
+## Stats
+
+- **Merged:** 3 pull requests across 3 projects
+- **Open:** 3 pull requests across 2 projects
+
+## Merged
 
 | Project | Language | Pull request | Issue | Merged |
 |---|---|---|---|---|
+| [open-telemetry/opentelemetry-python-contrib](https://github.com/open-telemetry/opentelemetry-python-contrib) | Python | [#5484](https://github.com/open-telemetry/opentelemetry-python-contrib/pull/5484) Include HTTP method in pyramid route span names | [#5464](https://github.com/open-telemetry/opentelemetry-python-contrib/issues/5464) | 2026-12-17 |
 | [kubetail-org/kubetail](https://github.com/kubetail-org/kubetail) | Go | [#2293](https://github.com/kubetail-org/kubetail/pull/2293) Rename the leftover zones names in the desktop sidecar | [#2216](https://github.com/kubetail-org/kubetail/issues/2216) | 2026-12-11 |
 | [zzet/gortex](https://github.com/zzet/gortex) | Go | [#2089](https://github.com/zzet/gortex/pull/2089) fix(mcp): refuse a top-level `op` on every facade | [#2076](https://github.com/zzet/gortex/issues/2076) | 2026-12-10 |
+
+## Open
+
+| Project | Language | Pull request | Issue | Status |
+|---|---|---|---|---|
+| [open-telemetry/opentelemetry-python-contrib](https://github.com/open-telemetry/opentelemetry-python-contrib) | Python | [#5482](https://github.com/open-telemetry/opentelemetry-python-contrib/pull/5482) Document request and response payload logging with `response_hook` | [#2556](https://github.com/open-telemetry/opentelemetry-python-contrib/issues/2556) | Waiting for review |
+| [zzet/gortex](https://github.com/zzet/gortex) | Go | [#2475](https://github.com/zzet/gortex/pull/2475) docs(savings): document the ledger flush window and `GORTEX_SAVINGS_FLUSH_INTERVAL` | | Open |
+| [zzet/gortex](https://github.com/zzet/gortex) | Go | [#2481](https://github.com/zzet/gortex/pull/2481) fix(mcp): declare the scope keys and compact on the tools that honour them | | Open |
 
 ## Details
 
 ### kubetail-org/kubetail #2293
 
-Finished the rename of the old "zones" naming in the desktop sidecar so the code
-matches the current terminology. 17 files changed, no behavior change.
+Finished the rename of the old "zones" naming in the desktop sidecar so the code matches the current terminology. 17 files changed, no behavior change.
 
 ### zzet/gortex #2089
 
-The MCP facade tools silently accepted a top-level `op` argument and ignored it.
-They now reject it with a clear error, and tests cover every facade.
+The MCP facade tools silently accepted a top-level `op` argument and ignored it. They now reject it with a clear error, and tests cover every facade.
 
-## Open pull requests
+### open-telemetry/opentelemetry-python-contrib #5484
 
-| Project | Language | Pull request | Issue | Status |
-|---|---|---|---|---|
-| [open-telemetry/opentelemetry-python-contrib](https://github.com/open-telemetry/opentelemetry-python-contrib) | Python | [#5482](https://github.com/open-telemetry/opentelemetry-python-contrib/pull/5482) Document request and response payload logging with `response_hook` | [#2556](https://github.com/open-telemetry/opentelemetry-python-contrib/issues/2556) | Open |
-| [open-telemetry/opentelemetry-python-contrib](https://github.com/open-telemetry/opentelemetry-python-contrib) | Python | [#5484](https://github.com/open-telemetry/opentelemetry-python-contrib/pull/5484) Include HTTP method in pyramid route span names | [#5464](https://github.com/open-telemetry/opentelemetry-python-contrib/issues/5464) | Approved, changelog added |
+Updates pyramid's span names to `{method} {http.route}`, with unknown methods mapped to `HTTP`, and adds a test for non-standard methods. Merged on 2026-12-17.
 
 ### open-telemetry/opentelemetry-python-contrib #5482
 
 Documents in the httpx instrumentation how to read `request.stream` in `response_hook`, warns that `response.stream` is single-use, and gives a tested logging transport example.
-
-### open-telemetry/opentelemetry-python-contrib #5484
-
-Updates pyramid's span names to `{method} {http.route}`, with unknown methods mapped to `HTTP`, and adds a test for non-standard methods.
 
 ---
 
