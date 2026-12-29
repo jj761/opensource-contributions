@@ -4,14 +4,16 @@ Pull requests I have made to open source projects.
 
 ## Stats
 
-- **Merged:** 11 pull requests across 5 projects
-- **Open:** 5 pull requests across 4 projects
+- **Merged:** 13 pull requests across 5 projects
+- **Open:** 3 pull requests across 2 projects
 - **Code reviews:** 2 reviews on [ORAS](https://github.com/oras-project/oras) (CNCF)
 
 ## Merged
 
 | Project | Language | Pull request | Issue | Merged |
 |---|---|---|---|---|
+| [oras-project/oras](https://github.com/oras-project/oras) | Go | [#2768](https://github.com/oras-project/oras/pull/2768) fix: refuse every `--header` after an `--insecure` fallback | [#2767](https://github.com/oras-project/oras/issues/2767) | 2026-12-28 |
+| [open-telemetry/opentelemetry-lambda](https://github.com/open-telemetry/opentelemetry-lambda) | Terraform | [#3100](https://github.com/open-telemetry/opentelemetry-lambda/pull/3100) chore: invoke the non-Java samples through Lambda function URLs | [#3085](https://github.com/open-telemetry/opentelemetry-lambda/issues/3085) | 2026-12-28 |
 | [oras-project/oras](https://github.com/oras-project/oras) | Go | [#2742](https://github.com/oras-project/oras/pull/2742) feat: fall back to plain HTTP with `--insecure` when HTTPS is not supported | [#2740](https://github.com/oras-project/oras/issues/2740) | 2026-12-28 |
 | [zzet/gortex](https://github.com/zzet/gortex) | Go | [#3403](https://github.com/zzet/gortex/pull/3403) mcp: refuse to track a linked worktree of a tracked family | [#935](https://github.com/zzet/gortex/issues/935) | 2026-12-28 |
 | [open-telemetry/opentelemetry-lambda](https://github.com/open-telemetry/opentelemetry-lambda) | Go | [#3091](https://github.com/open-telemetry/opentelemetry-lambda/pull/3091) ci(collector): generate collector/go.mod from an ocb manifest | [#2850](https://github.com/open-telemetry/opentelemetry-lambda/issues/2850) | 2026-12-28 |
@@ -29,8 +31,6 @@ Pull requests I have made to open source projects.
 | Project | Language | Pull request | Issue | Status |
 |---|---|---|---|---|
 | [open-telemetry/opentelemetry-python-contrib](https://github.com/open-telemetry/opentelemetry-python-contrib) | Python | [#5482](https://github.com/open-telemetry/opentelemetry-python-contrib/pull/5482) Document request and response payload logging with `response_hook` | [#2556](https://github.com/open-telemetry/opentelemetry-python-contrib/issues/2556) | Waiting for review |
-| [oras-project/oras](https://github.com/oras-project/oras) | Go | [#2768](https://github.com/oras-project/oras/pull/2768) fix: refuse every `--header` after an `--insecure` fallback | [#2767](https://github.com/oras-project/oras/issues/2767) | CI passing, waiting for review |
-| [open-telemetry/opentelemetry-lambda](https://github.com/open-telemetry/opentelemetry-lambda) | Terraform | [#3100](https://github.com/open-telemetry/opentelemetry-lambda/pull/3100) chore: invoke the non-Java samples through Lambda function URLs | [#3085](https://github.com/open-telemetry/opentelemetry-lambda/issues/3085) | Waiting for review |
 | [open-telemetry/opentelemetry-cpp](https://github.com/open-telemetry/opentelemetry-cpp) | C++ | [#4874](https://github.com/open-telemetry/opentelemetry-cpp/pull/4874) Keep baggage entries larger than 4096 bytes on extraction | [#4870](https://github.com/open-telemetry/opentelemetry-cpp/issues/4870) | Waiting for review |
 | [open-telemetry/opentelemetry-cpp](https://github.com/open-telemetry/opentelemetry-cpp) | C++ | [#4875](https://github.com/open-telemetry/opentelemetry-cpp/pull/4875) Declare `SpanLimits::attribute_value_depth_limit` last | [#4869](https://github.com/open-telemetry/opentelemetry-cpp/issues/4869) | Waiting for review |
 
@@ -38,22 +38,22 @@ Pull requests I have made to open source projects.
 
 | Project | Pull request | Review |
 |---|---|---|
-| [oras-project/oras](https://github.com/oras-project/oras) | [#2690](https://github.com/oras-project/oras/pull/2690) fix(discover,cp): scope backup referrers by repository | [Reproduced](https://github.com/oras-project/oras/pull/2690#pullrequestreview-6532541128) with a test that one tag-only name in a backup brings back the cross-repository referrer leak the PR fixes, and showed the rule causing it could be removed with the test suite still passing |
+| [oras-project/oras](https://github.com/oras-project/oras) | [#2690](https://github.com/oras-project/oras/pull/2690) fix(discover,cp): scope backup referrers by repository | [Reproduced](https://github.com/oras-project/oras/pull/2690#pullrequestreview-6532541128) with a test that one tag-only name in a backup brings back the cross-repository referrer leak the PR fixes, and showed the rule causing it could be removed with the test suite still passing. The maintainer fixed it, with a test for that case, before approving |
 | [oras-project/oras](https://github.com/oras-project/oras) | [#2584](https://github.com/oras-project/oras/pull/2584) docs: add proposal for pulling referrers with `oras pull` | [Design review](https://github.com/oras-project/oras/pull/2584#pullrequestreview-6531264383): checked the proposal's claims against the code, and raised the JSON output shape, filtering that drops an SBOM's signature, and directory collisions |
 
 ## Details
 
 ### oras-project/oras #2742 and #2768
 
-`--insecure` now falls back to plain HTTP when a registry does not support HTTPS, like Docker and Podman. Because the fallback sends traffic unencrypted, credentials are refused after it unless plain HTTP was asked for explicitly or the host is marked insecure in `registries.conf`. #2742 went through two review rounds with the maintainers. #2768, opened from a maintainer's follow-up issue, extends the refusal to every `--header` value, since a cookie or an API key header leaks just like an `Authorization` header.
+`--insecure` now falls back to plain HTTP when a registry does not support HTTPS, like Docker and Podman. Because the fallback sends traffic unencrypted, credentials are refused after it unless plain HTTP was asked for explicitly or the host is marked insecure in `registries.conf`. #2742 went through two review rounds with the maintainers. #2768, opened from a maintainer's follow-up issue, extends the refusal to every `--header` value, since a cookie or an API key header leaks just like an `Authorization` header. Both were merged on 2026-12-28.
 
 ### zzet/gortex #3403
 
 Tracking a linked Git worktree of an already tracked repository through MCP silently created a second, independent graph. The MCP tool now refuses it unless `as_worktree` is set, with the same message as the CLI, by moving the CLI's checks into shared helpers. A review round added re-tracking support and tests.
 
-### open-telemetry/opentelemetry-lambda #3087, #3089 and #3091
+### open-telemetry/opentelemetry-lambda #3087, #3089, #3091 and #3100
 
-Sample and build maintenance for the Lambda layers: SAM templates for the remaining sample functions, committed Terraform lockfiles for reproducible sample deployments, and a collector `go.mod` and `go.sum` now generated from an OpenTelemetry Collector Builder manifest that lists every component the layer can include.
+Sample and build maintenance for the Lambda layers: SAM templates for the remaining sample functions, committed Terraform lockfiles for reproducible sample deployments, and a collector `go.mod` and `go.sum` now generated from an OpenTelemetry Collector Builder manifest that lists every component the layer can include, and the non-Java samples invoked through Lambda function URLs.
 
 ### kubetail-org/kubetail #2293
 
