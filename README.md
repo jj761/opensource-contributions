@@ -4,14 +4,18 @@ Pull requests I have made to open source projects.
 
 ## Stats
 
-- **Merged:** 13 pull requests across 5 projects
-- **Open:** 3 pull requests across 2 projects
+- **Merged:** 17 pull requests across 6 projects
+- **Open:** 7 pull requests across 5 projects
 - **Code reviews:** 2 reviews on [ORAS](https://github.com/oras-project/oras) (CNCF)
 
 ## Merged
 
 | Project | Language | Pull request | Issue | Merged |
 |---|---|---|---|---|
+| [oras-project/oras](https://github.com/oras-project/oras) | Go | [#2832](https://github.com/oras-project/oras/pull/2832) refactor: trim the credential request line of an `errcode.RequestError` | [#2790](https://github.com/oras-project/oras/issues/2790) | 2026-12-31 |
+| [zzet/gortex](https://github.com/zzet/gortex) | Go | [#3581](https://github.com/zzet/gortex/pull/3581) mcp: stop the alias matcher renaming another tool's parameter | [#3557](https://github.com/zzet/gortex/issues/3557) | 2026-12-30 |
+| [oras-project/oras-go](https://github.com/oras-project/oras-go) | Go | [#2039](https://github.com/oras-project/oras-go/pull/2039) feat(remote): return `errcode.RequestError` from repository and registry | [#2028](https://github.com/oras-project/oras-go/issues/2028) | 2026-12-30 |
+| [oras-project/oras-go](https://github.com/oras-project/oras-go) | Go | [#2030](https://github.com/oras-project/oras-go/pull/2030) feat(errcode): add `RequestError` for errors that occur during a request | [#2028](https://github.com/oras-project/oras-go/issues/2028) | 2026-12-30 |
 | [oras-project/oras](https://github.com/oras-project/oras) | Go | [#2768](https://github.com/oras-project/oras/pull/2768) fix: refuse every `--header` after an `--insecure` fallback | [#2767](https://github.com/oras-project/oras/issues/2767) | 2026-12-28 |
 | [open-telemetry/opentelemetry-lambda](https://github.com/open-telemetry/opentelemetry-lambda) | Terraform | [#3100](https://github.com/open-telemetry/opentelemetry-lambda/pull/3100) chore: invoke the non-Java samples through Lambda function URLs | [#3085](https://github.com/open-telemetry/opentelemetry-lambda/issues/3085) | 2026-12-28 |
 | [oras-project/oras](https://github.com/oras-project/oras) | Go | [#2742](https://github.com/oras-project/oras/pull/2742) feat: fall back to plain HTTP with `--insecure` when HTTPS is not supported | [#2740](https://github.com/oras-project/oras/issues/2740) | 2026-12-28 |
@@ -30,6 +34,10 @@ Pull requests I have made to open source projects.
 
 | Project | Language | Pull request | Issue | Status |
 |---|---|---|---|---|
+| [zzet/gortex](https://github.com/zzet/gortex) | Go | [#3666](https://github.com/zzet/gortex/pull/3666) mcp: test that closed tools receive undeclared keys unchanged | [#3557](https://github.com/zzet/gortex/issues/3557) | Approved |
+| [zzet/gortex](https://github.com/zzet/gortex) | Go | [#3652](https://github.com/zzet/gortex/pull/3652) mcp: move TypeScript and JavaScript declarations with `move_symbol` | [#2115](https://github.com/zzet/gortex/issues/2115) | Changes requested |
+| [ggml-org/llama.cpp](https://github.com/ggml-org/llama.cpp) | C++ | [#36396](https://github.com/ggml-org/llama.cpp/pull/36396) jinja : count characters instead of bytes in string length, index, slice and loops | [#36395](https://github.com/ggml-org/llama.cpp/issues/36395) | Waiting for review |
+| [vllm-project/vllm](https://github.com/vllm-project/vllm) | Python | [#79131](https://github.com/vllm-project/vllm/pull/79131) phi4_mini_json: keep tool calls with array arguments | None | Waiting for review |
 | [open-telemetry/opentelemetry-python-contrib](https://github.com/open-telemetry/opentelemetry-python-contrib) | Python | [#5482](https://github.com/open-telemetry/opentelemetry-python-contrib/pull/5482) Document request and response payload logging with `response_hook` | [#2556](https://github.com/open-telemetry/opentelemetry-python-contrib/issues/2556) | Waiting for review |
 | [open-telemetry/opentelemetry-cpp](https://github.com/open-telemetry/opentelemetry-cpp) | C++ | [#4874](https://github.com/open-telemetry/opentelemetry-cpp/pull/4874) Keep baggage entries larger than 4096 bytes on extraction | [#4870](https://github.com/open-telemetry/opentelemetry-cpp/issues/4870) | Waiting for review |
 | [open-telemetry/opentelemetry-cpp](https://github.com/open-telemetry/opentelemetry-cpp) | C++ | [#4875](https://github.com/open-telemetry/opentelemetry-cpp/pull/4875) Declare `SpanLimits::attribute_value_depth_limit` last | [#4869](https://github.com/open-telemetry/opentelemetry-cpp/issues/4869) | Waiting for review |
@@ -42,6 +50,14 @@ Pull requests I have made to open source projects.
 | [oras-project/oras](https://github.com/oras-project/oras) | [#2584](https://github.com/oras-project/oras/pull/2584) docs: add proposal for pulling referrers with `oras pull` | [Design review](https://github.com/oras-project/oras/pull/2584#pullrequestreview-6531264383): checked the proposal's claims against the code, and raised the JSON output shape, filtering that drops an SBOM's signature, and directory collisions |
 
 ## Details
+
+### oras-project/oras-go #2030 and #2039, oras-project/oras #2832
+
+Errors from registry requests in oras-go carried the method and URL only as text, so callers had to cut strings to work with them. #2030 adds a typed `errcode.RequestError` and uses it in the auth client, and #2039 converts the rest of the registry and repository errors. Messages stay the same, except that a password in a URL is now redacted. #2832 then uses the new type in the ORAS CLI, which replaces its substring matching when it trims credential errors.
+
+### zzet/gortex #3581
+
+The typo matcher for MCP tool parameters could rename a key that belonged to another tool, for example `source` into `force`. It now leaves any key that a registered tool declares alone, apart from an explicit list of aliases. A test sends every declared name to every tool: it found 382 wrong renames before the change and none after.
 
 ### oras-project/oras #2742 and #2768
 
